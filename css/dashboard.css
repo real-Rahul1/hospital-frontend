@@ -1,0 +1,538 @@
+/* ---- Dashboard shell ---- */
+
+.dashboard {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: var(--topbar-height) 1fr;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-brand .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-enroute);
+  animation: pulse-ring 1.8s infinite;
+}
+
+.topbar-brand h1 {
+  font-size: 16px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hospital-name {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.btn-ghost {
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--text-faint);
+}
+
+/* Body grid: sidebar | map | detail panel */
+.dashboard-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 0;
+}
+
+.dashboard-body.panel-open {
+  grid-template-columns: var(--sidebar-width) 1fr var(--panel-width);
+}
+
+/* Sidebar: ambulance roster */
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.sidebar-header h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.sidebar-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stat-chip {
+  flex: 1;
+  background: var(--panel-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-chip .stat-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stat-chip .stat-label {
+  font-size: 10px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.roster {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.roster-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.roster-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.roster-item:hover {
+  background: var(--panel-raised);
+}
+
+.roster-item.selected {
+  background: var(--accent-dim);
+  border-left: 2px solid var(--accent);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.idle {
+  background: var(--status-idle);
+}
+.status-dot.en_route {
+  background: var(--status-enroute);
+  animation: pulse-ring 1.8s infinite;
+}
+.status-dot.arrived {
+  background: var(--status-arrived);
+}
+.status-dot.offline {
+  background: var(--status-offline);
+}
+
+.roster-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.roster-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roster-item-vehicle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.roster-item-speed {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.btn-add {
+  width: 100%;
+  background: var(--panel-raised);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-add:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* Map */
+.map-wrap {
+  position: relative;
+  min-height: 0;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: var(--panel);
+}
+
+.map-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+/* Detail panel */
+.detail-panel {
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.detail-header {
+  padding: 18px 18px 0 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.detail-header h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.detail-header .vehicle-no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.btn-close {
+  color: var(--text-faint);
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.btn-close:hover {
+  color: var(--text-primary);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+}
+
+.status-pill.idle {
+  background: var(--status-idle-dim);
+  color: var(--status-idle);
+}
+.status-pill.en_route {
+  background: var(--status-enroute-dim);
+  color: var(--status-enroute);
+}
+.status-pill.arrived {
+  background: var(--status-arrived-dim);
+  color: var(--status-arrived);
+}
+.status-pill.offline {
+  background: var(--status-offline-dim);
+  color: var(--status-offline);
+}
+
+/* Vitals readout — signature element: an EKG-style trace that animates
+   when the ambulance is en route, echoing a hospital monitor. */
+.vitals {
+  margin: 20px 18px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.vitals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.vitals-speed {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.vitals-speed-unit {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-left: 4px;
+}
+
+.vitals-updated {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.ekg-line {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.ekg-line path {
+  fill: none;
+  stroke: var(--status-enroute);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ekg-line.stopped path {
+  stroke: var(--text-faint);
+}
+
+.ekg-line path.animated {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: ekg-sweep 2.4s linear infinite;
+}
+
+@keyframes ekg-sweep {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.detail-section {
+  margin: 20px 18px;
+}
+
+.detail-section h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+}
+
+.info-row .info-label {
+  color: var(--text-faint);
+}
+
+.info-row .info-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.destination-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.btn-secondary {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-top: 8px;
+  transition: border-color 0.15s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.btn-danger-outline {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(228, 72, 58, 0.3);
+  color: var(--status-enroute);
+  border-radius: var(--radius);
+  padding: 10px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.btn-danger-outline:hover {
+  background: var(--status-enroute-dim);
+}
+
+.toast-stack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.toast {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--status-enroute);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  max-width: 320px;
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal (add ambulance) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.6);
+  display: grid;
+  place-items: center;
+  z-index: 900;
+}
+
+.modal {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.modal h3 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-actions .btn-secondary,
+.modal-actions .btn-primary {
+  margin-top: 0;
+}
+
+.link-result {
+  background: var(--panel-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  word-break: break-all;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-body,
+  .dashboard-body.panel-open {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .sidebar {
+    max-height: 220px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-panel {
+    position: fixed;
+    inset: var(--topbar-height) 0 0 0;
+    z-index: 500;
+  }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmbuTrack — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="pulse-dot"></span>
+        <h1>AmbuTrack</h1>
+      </div>
+      <div class="topbar-right">
+        <span id="hospital-name" class="hospital-name mono"></span>
+        <button id="logout-btn" class="btn-ghost">Sign out</button>
+      </div>
+    </header>
+
+    <div id="dashboard-body" class="dashboard-body">
+      <!-- Sidebar: ambulance roster -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Fleet</h2>
+          <div class="sidebar-stats">
+            <div class="stat-chip">
+              <div id="stat-total" class="stat-value">0</div>
+              <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-chip">
+              <div id="stat-enroute" class="stat-value">0</div>
+              <div class="stat-label">En route</div>
+            </div>
+            <div class="stat-chip">
+              <div id="stat-idle" class="stat-value">0</div>
+              <div class="stat-label">Idle</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="roster" class="roster">
+          <div class="roster-empty">No ambulances registered yet.</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="add-ambulance-btn" class="btn-add">+ Register ambulance</button>
+        </div>
+      </aside>
+
+      <!-- Map -->
+      <div class="map-wrap">
+        <div id="map"></div>
+      </div>
+
+      <!-- Detail panel (shown when an ambulance is selected) -->
+      <aside id="detail-panel" class="detail-panel hidden">
+        <div class="detail-header">
+          <div>
+            <h3 id="detail-name">—</h3>
+            <div id="detail-vehicle" class="vehicle-no">—</div>
+            <span id="detail-status" class="status-pill offline">Offline</span>
+          </div>
+          <button id="detail-close" class="btn-close">✕</button>
+        </div>
+
+        <div class="vitals">
+          <div class="vitals-row">
+            <div>
+              <span id="vitals-speed" class="vitals-speed">0</span>
+              <span class="vitals-speed-unit">km/h</span>
+            </div>
+            <div id="vitals-updated" class="vitals-updated">no data yet</div>
+          </div>
+          <svg id="ekg" class="ekg-line" viewBox="0 0 300 36" preserveAspectRatio="none">
+            <path id="ekg-path" d="M0,18 L300,18" />
+          </svg>
+        </div>
+
+        <div class="detail-section">
+          <h4>Contact</h4>
+          <div class="info-row">
+            <span class="info-label">Driver</span>
+            <span id="info-driver" class="info-value">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Phone</span>
+            <span id="info-contact" class="info-value">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Position</span>
+            <span id="info-position" class="info-value">—</span>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Destination</h4>
+          <p class="destination-hint">Click a point on the map, then confirm to route this ambulance there via the fastest path.</p>
+          <div class="field-group">
+            <label for="destination-label">Destination label</label>
+            <input id="destination-label" type="text" placeholder="e.g. St. Mary's Hospital" />
+          </div>
+          <div id="destination-picked" class="info-row hidden">
+            <span class="info-label">Picked point</span>
+            <span id="destination-coords" class="info-value">—</span>
+          </div>
+          <button id="set-destination-btn" class="btn-secondary" disabled>Confirm destination</button>
+          <button id="complete-trip-btn" class="btn-danger-outline hidden">Mark trip completed</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Add ambulance modal -->
+  <div id="add-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Register ambulance</h3>
+      <form id="add-ambulance-form">
+        <div class="field-group">
+          <label for="driver-name">Driver name</label>
+          <input id="driver-name" type="text" required />
+        </div>
+        <div class="field-group">
+          <label for="vehicle-number">Vehicle number</label>
+          <input id="vehicle-number" type="text" placeholder="e.g. WB-12-AB-3456" required />
+        </div>
+        <div class="field-group">
+          <label for="driver-contact">Contact number</label>
+          <input id="driver-contact" type="tel" required />
+        </div>
+        <div id="driver-link-result" class="link-result hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="add-modal-cancel" class="btn-secondary">Close</button>
+          <button type="submit" id="add-modal-submit" class="btn-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

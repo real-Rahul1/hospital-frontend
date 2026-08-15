@@ -1,0 +1,140 @@
+/* ============================================================
+   AmbuTrack — Hospital Dispatch Console
+   Design tokens: dark operations-console palette, status-coded
+   accents borrowed from vehicle telemetry (red/amber/green),
+   monospace for all live data readouts.
+   ============================================================ */
+
+:root {
+  /* Surface */
+  --bg: #0b0e14;
+  --panel: #131720;
+  --panel-raised: #171c27;
+  --border: #232838;
+  --border-soft: #1a1f2c;
+
+  /* Text */
+  --text-primary: #e8ecf4;
+  --text-secondary: #8791a8;
+  --text-faint: #545d72;
+
+  /* Status */
+  --status-idle: #f2a93b;
+  --status-idle-dim: rgba(242, 169, 59, 0.14);
+  --status-enroute: #e4483a;
+  --status-enroute-dim: rgba(228, 72, 58, 0.14);
+  --status-arrived: #3fbf7f;
+  --status-arrived-dim: rgba(63, 191, 127, 0.14);
+  --status-offline: #545d72;
+  --status-offline-dim: rgba(84, 93, 114, 0.14);
+
+  /* Accent */
+  --accent: #4c8dff;
+  --accent-dim: rgba(76, 141, 255, 0.14);
+
+  /* Type */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Layout */
+  --sidebar-width: 320px;
+  --panel-width: 360px;
+  --topbar-height: 60px;
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 14px;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input::placeholder {
+  color: var(--text-faint);
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.hidden {
+  display: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmbuTrack — Hospital Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-screen">
+    <div>
+      <div class="auth-brand">
+        <span class="pulse-dot"></span>
+        <h1>AmbuTrack</h1>
+        <span class="tag">Dispatch Console</span>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Sign in</button>
+          <button class="auth-tab" data-tab="register">Register hospital</button>
+        </div>
+
+        <div id="auth-error" class="auth-error hidden"></div>
+
+        <!-- Login form -->
+        <form id="login-form">
+          <div class="field-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" placeholder="you@hospital.org" required />
+          </div>
+          <div class="field-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary">Sign in</button>
+        </form>
+
+        <!-- Register form -->
+        <form id="register-form" class="hidden">
+          <div class="field-group">
+            <label for="reg-name">Hospital name</label>
+            <input id="reg-name" type="text" placeholder="City General Hospital" required />
+          </div>
+          <div class="field-group">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" placeholder="you@hospital.org" required />
+          </div>
+          <div class="field-group">
+            <label for="reg-cert">Certification ID (optional)</label>
+            <input id="reg-cert" type="text" placeholder="Leave blank if not yet certified" />
+            <div class="field-hint">If your hospital holds an official certification, enter its ID here.</div>
+          </div>
+          <div class="field-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" placeholder="At least 8 characters" required minlength="8" />
+          </div>
+          <button type="submit" class="btn-primary">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
